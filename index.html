@@ -4,401 +4,269 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sankalp's Pixel Quest</title>
+
 <!-- Load Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
+
 <!-- Load Inter font -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
-rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
 <style>
-/* Set Inter as the default font, and use a fallback for a blockier
-feel on game elements */
 body {
-font-family: 'Inter', sans-serif;
-background-color: #0d1117; /* Dark background */
+  font-family: 'Inter', sans-serif;
+  background-color: #0d1117;
 }
 
-/* Custom Pixel-Style Aesthetics */
+/* Pixel-Style Aesthetics */
 .pixel-border {
-border: 4px solid #fff;
-box-shadow:
-4px 4px 0 #000,
--4px -4px 0 #000,
-4px -4px 0 #000,
--4px 4px 0 #000;
+  border: 4px solid #fff;
+  box-shadow: 4px 4px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000;
 }
 
 .pixel-button {
-transition: all 0.1s;
-background-color: #fca5a5; /* Pink-300 */
-color: #000;
-border: 3px solid #000;
-text-shadow: 1px 1px 0 #fff;
-box-shadow: 4px 4px 0 #000;
-font-weight: bold;
-font-size: 1.125rem;
-line-height: 1.75rem;
-padding: 0.75rem 1.5rem;
-border-radius: 0; /* Make it blocky */
+  transition: all 0.1s;
+  background-color: #fca5a5;
+  color: #000;
+  border: 3px solid #000;
+  text-shadow: 1px 1px 0 #fff;
+  box-shadow: 4px 4px 0 #000;
+  font-weight: bold;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
 }
 .pixel-button:hover {
-box-shadow: 6px 6px 0 #000;
-transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+  transform: translate(-2px, -2px);
 }
 .pixel-button:active {
-box-shadow: 0 0 0 #000;
-transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+  transform: translate(4px, 4px);
 }
 
 .game-text {
-/* Using a monospace font for a 'game' console feel */
-font-family: monospace;
-white-space: pre-wrap;
-line-height: 1.2;
+  font-family: monospace;
+  white-space: pre-wrap;
+  line-height: 1.2;
 }
 
-/* Health Bar Animation */
 .health-bar-inner {
-transition: width 0.5s ease-out;
+  transition: width 0.5s ease-out;
 }
 </style>
 </head>
+
 <body class="min-h-screen flex flex-col items-center justify-center p-4">
 
-<!-- Game Container (Canvas) -->
 <div class="w-full max-w-xl mx-auto p-4 bg-gray-700 rounded-lg pixel-border">
-<h1 class="text-center text-3xl font-extrabold mb-4 text-yellow-400 game-text">
-SANKALP'S BIRTHDAY QUEST
-</h1>
+  <h1 class="text-center text-3xl font-extrabold mb-4 text-yellow-400 game-text">
+    SANKALP'S BIRTHDAY QUEST
+  </h1>
 
-<!-- Character and Boss Display -->
-<div class="flex justify-between items-end mb-6 p-4 bg-gray-800 rounded-lg">
-<!-- Player (Hero) -->
-<div class="text-center">
-<div class="text-6xl mb-1 transform scale-x-[-1]">🏃</div>
-<div class="text-lg font-bold text-white game-text">HERO</div>
-<!-- Player Health Bar -->
-<div class="w-24 h-4 bg-gray-400 border border-black mt-1">
-<div id="player-hp-bar" class="health-bar-inner h-full bg-green-500"
-style="width: 100%;"></div>
-</div>
-<div id="player-hp-text" class="text-sm text-green-300 game-text">100
-/ 100 HP</div>
-</div>
+  <!-- Character and Boss Display -->
+  <div class="flex justify-between items-end mb-6 p-4 bg-gray-800 rounded-lg">
+    <!-- Player -->
+    <div class="text-center">
+      <div class="text-6xl mb-1 transform scale-x-[-1]">🏃</div>
+      <div class="text-lg font-bold text-white game-text">HERO</div>
+      <div class="w-24 h-4 bg-gray-400 border border-black mt-1">
+        <div id="player-hp-bar" class="health-bar-inner h-full bg-green-500" style="width: 100%;"></div>
+      </div>
+      <div id="player-hp-text" class="text-sm text-green-300 game-text">100 / 100 HP</div>
+    </div>
 
-<!-- VS Text -->
-<div class="text-3xl font-extrabold text-red-500 game-text">VS</div>
+    <div class="text-3xl font-extrabold text-red-500 game-text">VS</div>
 
-<!-- Boss (Bowza) -->
-<div class="text-center">
-<div class="text-6xl mb-1">🐲</div>
-<div class="text-lg font-bold text-white game-text">BOWZA</div>
-<!-- Boss Health Bar -->
-<div class="w-24 h-4 bg-gray-400 border border-black mt-1">
-<div id="boss-hp-bar" class="health-bar-inner h-full bg-red-500"
-style="width: 100%;"></div>
-</div>
-<div id="boss-hp-text" class="text-sm text-red-300 game-text">150 / 150 HP</div>
-</div>
-</div>
+    <!-- Boss -->
+    <div class="text-center">
+      <div class="text-6xl mb-1">🐲</div>
+      <div class="text-lg font-bold text-white game-text">BOWZA</div>
+      <div class="w-24 h-4 bg-gray-400 border border-black mt-1">
+        <div id="boss-hp-bar" class="health-bar-inner h-full bg-red-500" style="width: 100%;"></div>
+      </div>
+      <div id="boss-hp-text" class="text-sm text-red-300 game-text">150 / 150 HP</div>
+    </div>
+  </div>
 
-<!-- Combat Log -->
-<div id="log-box" class="h-24 bg-gray-900 text-green-400 p-3 mb-6
-overflow-y-auto rounded-md game-text border border-gray-600">
-Adventure starts! Hero must defeat Bowza to unlock Dad's birthday card!
-</div>
+  <!-- Combat Log -->
+  <div id="log-box" class="h-24 bg-gray-900 text-green-400 p-3 mb-6 overflow-y-auto rounded-md game-text border border-gray-600">
+    Adventure starts! Hero must defeat Bowza to unlock Dad's birthday card!
+  </div>
 
-<!-- Quiz Area (Replaces simple Attack Button) -->
-<div id="action-area" class="text-center bg-gray-600 p-4 rounded-md">
-<div id="question-display" class="text-lg font-bold text-white mb-3 game-text">
-Loading Quest...
-</div>
-<input
-type="text"
-id="answer-input"
-placeholder="Type your answer here..."
-class="w-full max-w-xs p-2 mb-3 rounded-none border-4 border-black
-bg-white text-gray-800 focus:outline-none game-text"
-/>
-<button
-id="submit-button"
-onclick="submitAnswer()"
-class="pixel-button inline-block text-xl bg-green-400
-hover:bg-green-500 focus:outline-none"
->
-✅ SUBMIT ANSWER
-</button>
-<p id="hint-text" class="text-sm text-gray-300 mt-2 game-text hidden">Hint: </p>
-</div>
+  <!-- Quiz Area -->
+  <div id="action-area" class="text-center bg-gray-600 p-4 rounded-md">
+    <div id="question-display" class="text-lg font-bold text-white mb-3 game-text">Loading Quest...</div>
+    <input type="text" id="answer-input" placeholder="Type your answer here..."
+      class="w-full max-w-xs p-2 mb-3 rounded-none border-4 border-black bg-white text-gray-800 focus:outline-none game-text"/>
+    <button id="submit-button" onclick="submitAnswer()" class="pixel-button inline-block text-xl bg-green-400 hover:bg-green-500 focus:outline-none">
+      ✅ SUBMIT ANSWER
+    </button>
+    <p id="hint-text" class="text-sm text-gray-300 mt-2 game-text hidden">Hint: </p>
+  </div>
 
-<!-- Birthday Message (Hidden Win Screen) -->
-<div id="win-screen" class="hidden mt-8 p-6 bg-yellow-200 rounded-lg
-border-l-8 border-yellow-600 shadow-xl">
-<header class="text-center mb-4">
-<h2 class="text-4xl font-extrabold text-red-600">CARD UNLOCKED!</h2>
-<p class="text-2xl text-gray-700 font-semibold mt-2">Happy Birthday,
-Sankalp! 🎂</p>
-</header>
-<p class="text-gray-800 text-lg mb-4 italic leading-relaxed game-text
-p-2 bg-yellow-50 rounded-md">
-"Dear Dad, you are the foundation of our family and our greatest
-supporter. Thank you for all the lessons, the laughter, and the love.
-We wish you the happiest of birthdays and a wonderful year ahead
-filled with joy and success! We love you always."
-</p>
-<div class="text-right pt-4 border-t border-yellow-300">
-<p class="font-bold text-gray-600">— Your Family (The Victorious Heroes!)</p>
-</div>
-</div>
+  <!-- Win Screen -->
+  <div id="win-screen" class="hidden mt-8 p-6 bg-yellow-200 rounded-lg border-l-8 border-yellow-600 shadow-xl">
+    <header class="text-center mb-4">
+      <h2 class="text-4xl font-extrabold text-red-600">CARD UNLOCKED!</h2>
+      <p class="text-2xl text-gray-700 font-semibold mt-2">Happy Birthday, Sankalp! 🎂</p>
+    </header>
+    <p class="text-gray-800 text-lg mb-4 italic leading-relaxed game-text p-2 bg-yellow-50 rounded-md">
+      "Dear Dad, you are the foundation of our family and our greatest supporter. Thank you for all the lessons, the laughter, and the love.
+      We wish you the happiest of birthdays and a wonderful year ahead filled with joy and success! We love you always."
+    </p>
+    <div class="text-right pt-4 border-t border-yellow-300">
+      <p class="font-bold text-gray-600">— Your Family (The Victorious Heroes!)</p>
+    </div>
+  </div>
 
-<!-- Game Over Message (Hidden Lose Screen) -->
-<div id="lose-screen" class="hidden mt-8 p-6 bg-red-300 rounded-lg
-border-l-8 border-red-700 shadow-xl">
-<header class="text-center">
-<h2 class="text-4xl font-extrabold text-red-800">GAME OVER!</h2>
-<p class="text-xl text-gray-700 mt-2">The Hero fainted! Try again!</p>
-</header>
-<div class="text-center mt-4">
-<button
-onclick="startGame()"
-class="pixel-button inline-block text-lg bg-blue-500 hover:bg-blue-600
-focus:outline-none"
->
-RETRY QUEST
-</button>
-</div>
-</div>
-
+  <!-- Lose Screen -->
+  <div id="lose-screen" class="hidden mt-8 p-6 bg-red-300 rounded-lg border-l-8 border-red-700 shadow-xl">
+    <header class="text-center">
+      <h2 class="text-4xl font-extrabold text-red-800">GAME OVER!</h2>
+      <p class="text-xl text-gray-700 mt-2">The Hero fainted! Try again!</p>
+    </header>
+    <div class="text-center mt-4">
+      <button onclick="startGame()" class="pixel-button inline-block text-lg bg-blue-500 hover:bg-blue-600 focus:outline-none">
+        RETRY QUEST
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
-// --- GAME DATA ---
-// *** These questions and answers are now customized for Sankalp! ***
 const quizQuestions = [
-{
-question: "What is Sankalp's favorite color? (One word)",
-answer: "black",
-hint: "It's the color of a cool shadow or a new car!",
-},
-{
-question: "What is Sankalp's birth month? (e.g., January)",
-answer: "november",
-hint: "It's the month this card is for!",
-},
-{
-question: "What is a popular nickname for Sankalp? (One word, e.g., Sam)",
-answer: "sam",
-hint: "It's a short, friendly three-letter name!",
-}
+  { question: "What is Sankalp's favorite color? (One word)", answer: "black", hint: "It's the color of a cool shadow or a new car!" },
+  { question: "What is Sankalp's birth month? (e.g., January)", answer: "november", hint: "It's the month this card is for!" },
+  { question: "What is a popular nickname for Sankalp? (One word, e.g., Sam)", answer: "sam", hint: "It's a short, friendly three-letter name!" }
 ];
-// --- GAME VARIABLES ---
-let playerHP = 100;
-let maxPlayerHP = 100;
-let bossHP = 150;
-let maxBossHP = 150;
+
+let playerHP = 100, bossHP = 150;
+const maxPlayerHP = 100, maxBossHP = 150;
 let currentQuestionIndex = 0;
-// Damage constants
-const CORRECT_ANSWER_DAMAGE = 50; // High damage for correct answer
-const INCORRECT_ANSWER_DAMAGE = 10; // Low damage for wrong answer
 
-// --- DOM ELEMENTS ---
-const playerHPBar = document.getElementById('player-hp-bar');
-const bossHPBar = document.getElementById('boss-hp-bar');
-const playerHPText = document.getElementById('player-hp-text');
-const bossHPText = document.getElementById('boss-hp-text');
-const logBox = document.getElementById('log-box');
-const submitButton = document.getElementById('submit-button');
-const answerInput = document.getElementById('answer-input');
-const questionDisplay = document.getElementById('question-display');
-const hintText = document.getElementById('hint-text');
-const winScreen = document.getElementById('win-screen');
-const loseScreen = document.getElementById('lose-screen');
+const CORRECT_ANSWER_DAMAGE = 50;
+const INCORRECT_ANSWER_DAMAGE = 10;
 
-// --- GAME FUNCTIONS ---
+const playerHPBar = document.getElementById("player-hp-bar");
+const bossHPBar = document.getElementById("boss-hp-bar");
+const playerHPText = document.getElementById("player-hp-text");
+const bossHPText = document.getElementById("boss-hp-text");
+const logBox = document.getElementById("log-box");
+const submitButton = document.getElementById("submit-button");
+const answerInput = document.getElementById("answer-input");
+const questionDisplay = document.getElementById("question-display");
+const hintText = document.getElementById("hint-text");
+const winScreen = document.getElementById("win-screen");
+const loseScreen = document.getElementById("lose-screen");
 
-/**
-* Resets the game state and UI to start a new game.
-*/
 function startGame() {
-playerHP = maxPlayerHP;
-bossHP = maxBossHP;
-currentQuestionIndex = 0;
-// Reset UI visibility
-submitButton.classList.remove('hidden');
-answerInput.disabled = false;
-winScreen.classList.add('hidden');
-loseScreen.classList.add('hidden');
-// Clear log and add start message
-logBox.innerHTML = '';
-logMessage("Adventure starts! Answer all questions correctly to defeat
-Bowza!", 'text-yellow-400');
-// Update health displays
-updateUI();
-// Load the first question
-displayQuestion();
+  playerHP = maxPlayerHP;
+  bossHP = maxBossHP;
+  currentQuestionIndex = 0;
+  submitButton.classList.remove("hidden");
+  answerInput.disabled = false;
+  winScreen.classList.add("hidden");
+  loseScreen.classList.add("hidden");
+  logBox.innerHTML = "";
+  logMessage("Adventure starts! Answer all questions correctly to defeat Bowza!", "text-yellow-400");
+  updateUI();
+  displayQuestion();
 }
-/**
-* Displays the current question and hint.
-*/
+
 function displayQuestion() {
-if (currentQuestionIndex < quizQuestions.length) {
-const questionData = quizQuestions[currentQuestionIndex];
-questionDisplay.textContent = `Q${currentQuestionIndex + 1}:
-${questionData.question}`;
-hintText.textContent = `Hint: ${questionData.hint}`;
-hintText.classList.add('hidden'); // Keep hint hidden initially
-answerInput.value = '';
-} else {
-// This shouldn't happen if victory check is correct, but handles
-unexpected states
-logMessage("No more questions. Something went wrong!", 'text-gray-400');
-}
+  const q = quizQuestions[currentQuestionIndex];
+  questionDisplay.textContent = `Q${currentQuestionIndex + 1}: ${q.question}`;
+  hintText.textContent = `Hint: ${q.hint}`;
+  hintText.classList.add("hidden");
+  answerInput.value = "";
 }
 
-/**
-* Handles the player's answer submission.
-*/
 function submitAnswer() {
-if (playerHP <= 0 || bossHP <= 0 || currentQuestionIndex >=
-quizQuestions.length) {
-return; // Game is over or finished
+  if (playerHP <= 0 || bossHP <= 0) return;
+  const userAnswer = answerInput.value.trim().toLowerCase();
+  if (!userAnswer) {
+    logMessage("Please enter an answer before submitting!", "text-red-300");
+    return;
+  }
+  submitButton.disabled = true;
+  answerInput.disabled = true;
+
+  const correct = quizQuestions[currentQuestionIndex].answer.toLowerCase();
+  if (userAnswer === correct) playerAttack();
+  else {
+    logMessage(`Incorrect! The correct answer was: ${correct}.`, "text-orange-400");
+    bossAttack();
+  }
 }
 
-// Clean and normalize user input and correct answer for robust comparison
-const userAnswer = answerInput.value.trim().toLowerCase();
-const correctAnswer = quizQuestions[currentQuestionIndex].answer.toLowerCase();
-
-if (!userAnswer) {
-logMessage("Please enter an answer before submitting!", 'text-red-300');
-return;
-}
-
-// Temporarily disable input/button while processing
-submitButton.disabled = true;
-answerInput.disabled = true;
-
-if (userAnswer === correctAnswer) {
-// Correct Answer: Player Attacks!
-playerAttack();
-} else {
-// Incorrect Answer: Boss Attacks!
-logMessage(`Incorrect! The correct answer was: ${correctAnswer}.`,
-'text-orange-400');
-bossAttack();
-}
-}
-/**
-* Player deals damage to the boss after a correct answer.
-*/
 function playerAttack() {
-bossHP -= CORRECT_ANSWER_DAMAGE;
-bossHP = Math.max(0, bossHP); // Prevent negative HP
+  bossHP = Math.max(0, bossHP - CORRECT_ANSWER_DAMAGE);
+  logMessage(`✅ CORRECT! Hero attacks Bowza! Deals ${CORRECT_ANSWER_DAMAGE} damage.`, "text-yellow-200");
+  updateUI();
+  if (bossHP <= 0) return endGame(true);
 
-logMessage(`✅ CORRECT! Hero attacks Bowza! Deals
-${CORRECT_ANSWER_DAMAGE} damage.`, 'text-yellow-200');
-updateUI();
-
-// Check for victory
-if (bossHP <= 0) {
-endGame(true);
-return;
+  currentQuestionIndex++;
+  setTimeout(() => {
+    if (currentQuestionIndex < quizQuestions.length) {
+      displayQuestion();
+      submitButton.disabled = false;
+      answerInput.disabled = false;
+    }
+  }, 1500);
 }
 
-// Move to the next question
-currentQuestionIndex++;
-setTimeout(() => {
-// Re-enable input and display next question
-if (currentQuestionIndex < quizQuestions.length) {
-displayQuestion();
-submitButton.disabled = false;
-answerInput.disabled = false;
-}
-}, 1500);
-}
-
-/**
-* Boss deals damage to the player after an incorrect answer.
-*/
 function bossAttack() {
-if (playerHP <= 0) {
-return; // Already lost
+  playerHP = Math.max(0, playerHP - INCORRECT_ANSWER_DAMAGE);
+  logMessage(`💥 Bowza retaliates! Hero takes ${INCORRECT_ANSWER_DAMAGE} damage.`, "text-red-400");
+  updateUI();
+  if (playerHP <= 0) return endGame(false);
+
+  setTimeout(() => {
+    logMessage(`Try answering Q${currentQuestionIndex + 1} again!`, "text-gray-300");
+    hintText.classList.remove("hidden");
+    submitButton.disabled = false;
+    answerInput.disabled = false;
+  }, 1500);
 }
 
-playerHP -= INCORRECT_ANSWER_DAMAGE;
-playerHP = Math.max(0, playerHP); // Prevent negative HP
-
-logMessage(`💥 Bowza retaliates! Hero takes ${INCORRECT_ANSWER_DAMAGE}
-damage.`, 'text-red-400');
-updateUI();
-
-// Check for defeat
-if (playerHP <= 0) {
-endGame(false);
-return;
-}
-// Re-enable input (player gets another chance at the current question)
-setTimeout(() => {
-logMessage(`Try answering Q${currentQuestionIndex + 1} again!`,
-'text-gray-300');
-hintText.classList.remove('hidden'); // Show hint after incorrect guess
-submitButton.disabled = false;
-answerInput.disabled = false;
-}, 1500);
-}
-
-/**
-* Updates the visual representation of health bars and text.
-*/
 function updateUI() {
-const playerPercent = Math.max(0, (playerHP / maxPlayerHP) * 100);
-const bossPercent = Math.max(0, (bossHP / maxBossHP) * 100);
+  const playerPercent = (playerHP / maxPlayerHP) * 100;
+  const bossPercent = (bossHP / maxBossHP) * 100;
+  playerHPBar.style.width = `${playerPercent}%`;
+  bossHPBar.style.width = `${bossPercent}%`;
+  playerHPText.textContent = `${playerHP} / ${maxPlayerHP} HP`;
+  bossHPText.textContent = `${bossHP} / ${maxBossHP} HP`;
 
-playerHPBar.style.width = `${playerPercent}%`;
-bossHPBar.style.width = `${bossPercent}%`;
-
-playerHPText.textContent = `${playerHP} / ${maxPlayerHP} HP`;
-bossHPText.textContent = `${bossHP} / ${maxBossHP} HP`;
-// Change player bar color when low
-if (playerPercent <= 30) {
-playerHPBar.classList.remove('bg-green-500');
-playerHPBar.classList.add('bg-orange-500');
-} else {
-playerHPBar.classList.remove('bg-orange-500');
-playerHPBar.classList.add('bg-green-500');
-}
+  if (playerPercent <= 30) {
+    playerHPBar.classList.remove("bg-green-500");
+    playerHPBar.classList.add("bg-orange-500");
+  } else {
+    playerHPBar.classList.remove("bg-orange-500");
+    playerHPBar.classList.add("bg-green-500");
+  }
 }
 
-/**
-* Adds a message to the combat log and scrolls to the bottom.
-* @param {string} message - The text message to display.
-* @param {string} [colorClass='text-green-400'] - Tailwind class for color.
-*/
-function logMessage(message, colorClass = 'text-green-400') {
-const entry = document.createElement('div');
-entry.className = `py-0.5 ${colorClass}`;
-entry.textContent = `> ${message}`;
-logBox.appendChild(entry);
-// Scroll to the latest message
-logBox.scrollTop = logBox.scrollHeight;
+function logMessage(msg, color = "text-green-400") {
+  const div = document.createElement("div");
+  div.className = `py-0.5 ${color}`;
+  div.textContent = `> ${msg}`;
+  logBox.appendChild(div);
+  logBox.scrollTop = logBox.scrollHeight;
 }
 
-/**
-* Ends the game and displays the appropriate screen.
-* @param {boolean} win - True if the player won, false otherwise.
-*/
 function endGame(win) {
-submitButton.classList.add('hidden');
-answerInput.disabled = true;
-if (win) {
-winScreen.classList.remove('hidden');
-logMessage("Bowza is defeated! The birthday card is unlocked!",
-'text-pink-400');
-} else {
-loseScreen.classList.remove('hidden');
-logMessage("Hero faints! Game Over.", 'text-gray-400');
-}
+  submitButton.classList.add("hidden");
+  answerInput.disabled = true;
+  if (win) {
+    winScreen.classList.remove("hidden");
+    logMessage("🎉 Bowza is defeated! The birthday card is unlocked!", "text-pink-400");
+  } else {
+    loseScreen.classList.remove("hidden");
+    logMessage("💀 Hero faints! Game Over.", "text-gray-400");
+  }
 }
 
-// Start the game when the page loads
 window.onload = startGame;
 </script>
 </body>
